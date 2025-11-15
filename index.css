@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #333;
+  background-color: #f5f5f5;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+ul[class],
+li {
+  list-style: none;
+}
+
+/* Кнопки */
+button {
+  margin-top: 12px;
+  background-color: #008cba;
+  border: none;
+  color: white;
+  font-size: 14px;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #005f73;
+  transform: translateY(-1px);
+}
+
+button:focus {
+  outline: 2px solid #005f73;
+  outline-offset: 2px;
+}
+
+/* Поля ввода */
+input {
+  margin: 6px 10px 6px 0;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  line-height: normal;
+  display: inline-block;
+  vertical-align: middle;
+  background: white;
+  max-width: 200px;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  border-color: #008cba;
+  box-shadow: 0 0 5px rgba(0, 140, 186, 0.2);
+  outline: none;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+/* Метки */
+label {
+  font-weight: bold;
+  margin-right: 8px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+/* Основной контейнер */
+main {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  max-height: 100vh;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Заголовок */
+.wrapper__title {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 0 15px 0;
+  color: #006699;
+  letter-spacing: 1px;
+}
+
+/* Панель управления */
+.panel__wrapper {
+  flex: 1;
+  min-width: 300px;
+  background: #eef7fa;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel__devtools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Строки с элементами */
+.line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.weight-controls,
+.fruit-fields {
+  gap: 10px;
+}
+
+/* Список фруктов */
+.fruits__wrapper {
+  flex: 2;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.fruits__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 0;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+/* Карточка фрукта */
+.fruit__item {
+  margin: 0;
+  padding: 12px 15px;
+  width: 240px;
+  min-height: 120px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.fruit__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Информация внутри карточки */
+.fruit__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.fruit__info div {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Цветовые классы для фруктов */
+.fruit_violet { background: #8b00ff; }
+.fruit_green { background: #84cd1b; }
+.fruit_carmazin { background: #dc143c; }
+.fruit_yellow { background: #ffd800; }
+.fruit_lightbrown { background: #cd853f; }
+
+.fruit_default { background: #999; }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .panel__wrapper,
+  .fruits__wrapper {
+    width: 100%;
+    min-width: auto;
+    margin-bottom: 20px;
+  }
+
+  .line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  label {
+    margin-bottom: 4px;
+  }
+
+  input {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+
+  button,
+  input {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .wrapper__title {
+    font-size: 16px;
+  }
+
+  .fruit__item {
+    width: 100%;
+    max-width: calc(100% - 30px);
+    margin: 0 auto 15px;
+  }
+}
+
+/* Дополнительные стили для доступности */
+:focus-visible {
+  outline: 2px solid #008cba;
+  outline-offset: 2px;
+}
+
+/* Плавные переходы */
+* {
+  transition: all 0.3s ease;
+}
